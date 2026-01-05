@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Safari - Learn English Adventure!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🦁 Word Safari</h1>
+                <div class="user-stats">
+                    <span class="stat">
+                        <span class="stat-icon">⭐</span>
+                        <span id="totalStars">0</span>
+                    </span>
+                    <span class="stat">
+                        <span class="stat-icon">🏆</span>
+                        <span id="totalBadges">0</span>
+                    </span>
+                    <button class="zoo-btn" onclick="showZoo()">My Zoo 🦒</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="mainContent">
+            <!-- Home Screen -->
+            <div id="homeScreen" class="screen active">
+                <div class="welcome-card">
+                    <h2>Welcome, Explorer! 🌟</h2>
+                    <p class="welcome-text">Ready for today's adventure?</p>
+                    <div class="daily-adventure">
+                        <div class="adventure-icon" id="todayAnimalIcon">🦁</div>
+                        <h3 id="todayTheme">Safari Animals</h3>
+                        <p id="todayDescription">Explore the wild and learn amazing words!</p>
+                        <button class="btn-primary" onclick="startAdventure()">Start Adventure! 🚀</button>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="wordsLearned">0</div>
+                            <div class="stat-label">Words Learned</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="daysStreak">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="gamesPlayed">0</div>
+                            <div class="stat-label">Games Played</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Screen -->
+            <div id="learningScreen" class="screen">
+                <div class="learning-container">
+                    <button class="back-btn" onclick="goHome()">← Back</button>
+                    <h2 class="screen-title">Learn New Words! 📚</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="learningProgress"></div>
+                    </div>
+                    <div class="word-card">
+                        <div class="word-image" id="wordImage">🦁</div>
+                        <h3 class="word-title" id="currentWord">Lion</h3>
+                        <p class="word-definition" id="wordDefinition">A large wild cat that lives in Africa</p>
+                        <button class="btn-speak" onclick="speakWord()">🔊 Hear it!</button>
+                        <div class="word-example" id="wordExample">
+                            "The <strong>lion</strong> roared loudly in the jungle."
+                        </div>
+                    </div>
+                    <div class="learning-controls">
+                        <button class="btn-secondary" onclick="previousWord()" id="prevBtn">← Previous</button>
+                        <button class="btn-primary" onclick="nextWord()" id="nextBtn">Next →</button>
+                        <button class="btn-primary" onclick="showGames()" id="playGamesBtn" style="display:none;">Play Games! 🎮</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Games Screen -->
+            <div id="gamesScreen" class="screen">
+                <div class="games-container">
+                    <button class="back-btn" onclick="goToLearning()">← Back to Learning</button>
+                    <h2 class="screen-title">Choose a Game! 🎮</h2>
+                    <div class="games-grid">
+                        <div class="game-card" onclick="startMatchingGame()">
+                            <div class="game-icon">🎯</div>
+                            <h3>Word Match</h3>
+                            <p>Match words with their meanings!</p>
+                            <button class="btn-game">Play Now</button>
+                        </div>
+                        <div class="game-card" onclick="startSpellingGame()">
+                            <div class="game-icon">✏️</div>
+                            <h3>Spelling Challenge</h3>
+                            <p>Spell the words correctly!</p>
+                            <button class="btn-game">Play Now</button>
+                        </div>
+                        <div class="game-card" onclick="startSentenceGame()">
+                            <div class="game-icon">📝</div>
+                            <h3>Sentence Builder</h3>
+                            <p>Build sentences with new words!</p>
+                            <button class="btn-game">Play Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matching Game Screen -->
+            <div id="matchingScreen" class="screen">
+                <div class="game-play-container">
+                    <button class="back-btn" onclick="showGames()">← Back</button>
+                    <h2 class="screen-title">Word Match! 🎯</h2>
+                    <div class="game-score">
+                        Score: <span id="matchScore">0</span> | Time: <span id="matchTime">0</span>s
+                    </div>
+                    <div id="matchingGrid" class="matching-grid"></div>
+                    <div id="matchResult" class="game-result"></div>
+                </div>
+            </div>
+
+            <!-- Spelling Game Screen -->
+            <div id="spellingScreen" class="screen">
+                <div class="game-play-container">
+                    <button class="back-btn" onclick="showGames()">← Back</button>
+                    <h2 class="screen-title">Spelling Challenge! ✏️</h2>
+                    <div class="game-score">
+                        Score: <span id="spellScore">0</span> | <span id="spellProgress">1/5</span>
+                    </div>
+                    <div class="spelling-area">
+                        <div class="spelling-image" id="spellingImage">🦁</div>
+                        <p class="spelling-hint" id="spellingHint">A large wild cat...</p>
+                        <button class="btn-speak" onclick="speakSpellingWord()">🔊 Hear the word</button>
+                        <input type="text" id="spellingInput" class="spelling-input" placeholder="Type the word...">
+                        <button class="btn-primary" onclick="checkSpelling()">Check Answer ✓</button>
+                        <div id="spellingFeedback" class="spelling-feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sentence Game Screen -->
+            <div id="sentenceScreen" class="screen">
+                <div class="game-play-container">
+                    <button class="back-btn" onclick="showGames()">← Back</button>
+                    <h2 class="screen-title">Sentence Builder! 📝</h2>
+                    <div class="game-score">
+                        Score: <span id="sentenceScore">0</span> | <span id="sentenceProgress">1/5</span>
+                    </div>
+                    <div class="sentence-area">
+                        <div class="target-word" id="targetWord">lion</div>
+                        <p class="sentence-instruction">Build a sentence using this word!</p>
+                        <div class="sentence-workspace" id="sentenceWorkspace"></div>
+                        <div class="word-bank" id="wordBank"></div>
+                        <div class="sentence-controls">
+                            <button class="btn-secondary" onclick="clearSentence()">Clear</button>
+                            <button class="btn-primary" onclick="checkSentence()">Check Sentence ✓</button>
+                        </div>
+                        <div id="sentenceFeedback" class="sentence-feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zoo Screen -->
+            <div id="zooScreen" class="screen">
+                <div class="zoo-container">
+                    <button class="back-btn" onclick="goHome()">← Back</button>
+                    <h2 class="screen-title">My Zoo Collection! 🦒</h2>
+                    <p class="zoo-subtitle">Animals you've learned about</p>
+                    <div class="zoo-grid" id="zooGrid"></div>
+                    <div class="badges-section">
+                        <h3>Your Badges 🏆</h3>
+                        <div class="badges-grid" id="badgesGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Celebration Modal -->
+        <div id="celebrationModal" class="modal">
+            <div class="modal-content celebration">
+                <div class="celebration-icon">🎉</div>
+                <h2 id="celebrationTitle">Amazing Job!</h2>
+                <p id="celebrationMessage">You earned 50 stars!</p>
+                <div id="celebrationBadge"></div>
+                <button class="btn-primary" onclick="closeCelebration()">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
